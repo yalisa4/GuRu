@@ -45,14 +45,39 @@ def information_about_wave():
     )
 
 def welcome_page(tab_name):
+    return ui.nav_panel(
+        ' Welcome!',
+        placeholder_panel(
+            'This *Timeline* plot is a placeholder, the age spans and assessment ids need to be cleaned and updated with additional info.'
+            '&ensp;A **sample size overlap tool** based on the same data is also currently under development'
+        ),
+        ui.page_fluid(
+            timeline_header(),
+            information_about_wave(),
 
-    return ui.nav_panel(' Welcome!',
-                        placeholder_panel('This *Timeline* plot is a placeholder, the age spans and assessment ids need to be cleaned and updated with additional info.' \
-                            '&ensp;A **sample size overlap tool** based on the same data is also currently under development'),
-                        ui.page_fluid(
-                            timeline_header(),
-                            information_about_wave(),
-                            output_widget("timeline", fillable=True)),
+            ui.div(
+                # Timeline
+                ui.div(
+                    output_widget("timeline", fillable=True),
+                    id="timeline-container"
+                ),
 
-                        icon=icon_svg('gamepad'),
-                        value=tab_name)
+                # Side panel
+                ui.div(
+                    ui.tags.button(
+                        "×",
+                        id="close-panel"
+                    ),
+                    ui.span(id="blob-reporter"),
+                    ui.h3(id="blob-title"),
+                    ui.p(id="blob-data-group"),
+                    id="blob-panel"
+                ),
+                id="timeline-layout"
+            )
+        ),
+
+        ui.include_js("www/custom_js_components/timeline.js"),
+        icon=icon_svg('gamepad'),
+        value=tab_name
+    )

@@ -218,6 +218,15 @@ def make_timeline_agechild(events=events):
 
             # Wave labels
             text=group_events["name"],
+            # Additional wave information
+            customdata=list(zip(
+                group_events["reporter"],
+                group_events["reporter"].map(reporter_colors),
+                group_events["data_group"],
+                group_events["data_type"],
+                group_events["min_age"],
+                group_events["max_age"]
+            )),
             textposition="inside",
             insidetextanchor="middle",
             textangle=0,
@@ -264,7 +273,8 @@ def make_timeline_agechild(events=events):
         plot_bgcolor='white',
         height=600,
         margin=dict(l=20, r=10, t=50, b=50),
-        hovermode="closest"
+        hovermode="closest",
+        autosize=True,
     )
 
     return fig
