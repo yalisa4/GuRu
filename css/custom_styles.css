@@ -453,3 +453,6 @@ shiny-data-frame .shiny-data-grid > table > thead {
     align-items:center; 
     gap:12px;
 }
+#timeline .rangeslider-rangeplot .barlayer {
+    display: none !important;
+}

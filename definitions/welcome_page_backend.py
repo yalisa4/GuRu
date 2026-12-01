@@ -65,19 +65,19 @@ def add_background_rectangles(fig, textlabel,  x_start, x_end, y_bottom, y_top, 
         textfont=dict(family="Arial, sans-serif", size=12, color='rgba(0,0,0,0.5)') #, weight='bold')
     ))
 
-def rounded_rectangle(x0, y0, x1, y1, h):
-    # Rounded blobs   
-        if (x1 - x0) < 0.05: 
-            h = 0.15
-        rounded_bottom_left = f' M {x0+h}, {y0} Q {x0}, {y0} {x0}, {y0+h}'
-        rounded_top_left = f' L {x0}, {y1-h} Q {x0}, {y1} {x0+h}, {y1}'
-        rounded_top_right = f' L {x1-h}, {y1} Q {x1}, {y1} {x1}, {y1-h}'
-        rounded_bottom_right = f' L {x1}, {y0+h} Q {x1}, {y0} {x1-h}, {y0}Z'
+# def rounded_rectangle(x0, y0, x1, y1, h):
+#     # Rounded blobs   
+#         if (x1 - x0) < 0.05: 
+#             h = 0.15
+#         rounded_bottom_left = f' M {x0+h}, {y0} Q {x0}, {y0} {x0}, {y0+h}'
+#         rounded_top_left = f' L {x0}, {y1-h} Q {x0}, {y1} {x0+h}, {y1}'
+#         rounded_top_right = f' L {x1-h}, {y1} Q {x1}, {y1} {x1}, {y1-h}'
+#         rounded_bottom_right = f' L {x1}, {y0+h} Q {x1}, {y0} {x1-h}, {y0}Z'
 
-        return rounded_bottom_left + rounded_top_left+ rounded_top_right + rounded_bottom_right
+#         return rounded_bottom_left + rounded_top_left+ rounded_top_right + rounded_bottom_right
 
 def assign_y_positions(events):
-    row_height = 1.4
+    row_height = 2
     group_spacing = 1.5
 
     events = events.copy()
@@ -130,7 +130,7 @@ def assign_y_positions(events):
 
     events["display_y"] = events.index.map(event_positions)
 
-    y_min = events["display_y"].min() - 1
+    y_min = events["display_y"].min() - 3
     y_max = events["display_y"].max() + 1
 
     return events, y_min, y_max, category_positions, group_order
@@ -145,55 +145,101 @@ def make_timeline_agechild(events=events):
     for period in period_labels:
         add_background_rectangles(fig, textlabel = period['name'], x_start=period['start'], x_end=period['end'], y_bottom=y_min + 0.5, y_top=y_max + 0.5)
 
-    label_x = []
-    label_y = []
-    label_texts = []
-    label_customdata = []
+    # label_x = []
+    # label_y = []
+    # label_texts = []
+    # label_customdata = []
 
-    for event in events.itertuples(index=False):
-        label_text = event.name
-        fig.add_shape(
-            type="path",
-            path=rounded_rectangle(
-                event.min_age,
-                event.display_y,
-                event.max_age,
-                event.display_y + 1.2,
-                h=0.15
+    # for event in events.itertuples(index=False):
+    #     label_text = event.name
+    #     fig.add_shape(
+    #         type="path",
+    #         path=rounded_rectangle(
+    #             event.min_age,
+    #             event.display_y,
+    #             event.max_age,
+    #             event.display_y + 1.2,
+    #             h=0.15
+    #         ),
+    #         fillcolor=reporter_colors[event.reporter],
+    #         line=dict(width=0)
+    #     )
+
+    #     label_x.append((event.min_age + event.max_age) / 2)
+    #     label_y.append(event.display_y + 0.6)
+    #     label_texts.append(event.name)
+
+    #     label_customdata.append(
+    #         [
+    #             event.name,
+    #             event.min_age,
+    #             event.max_age
+    #         ]
+    #     )
+
+    # fig.add_trace(
+    #     go.Scatter(
+    #         x=label_x,
+    #         y=label_y,
+    #         text=label_texts,
+    #         customdata=label_customdata,
+    #         textfont=dict(size=9),
+    #         mode="text",
+    #         textposition="middle center",
+    #         showlegend=False,
+    #         #hoverinfo="skip",
+    #         hovertemplate="%{customdata[0]}<extra></extra>",
+    #         name="timeline_labels",
+    #         visible=True
+    #     )
+    # )
+
+    #create one Bar Trace per data group
+    for group in group_order:
+        group_events = events[events["data_group"] == group]
+        if group_events.empty:
+            continue
+        
+        fig.add_trace(go.Bar(
+            name=group,
+            x=group_events["max_age"] - group_events["min_age"],
+            base=group_events["min_age"],
+            y=group_events["display_y"] + 0.6,
+
+            orientation="h",
+            width=1.8,
+
+            # Assign individual colors based on reporter
+            marker=dict(
+                color=group_events["reporter"].map(reporter_colors),
+                cornerradius=10,
+                line=dict(width=0)
             ),
-            fillcolor=reporter_colors[event.reporter],
-            line=dict(width=0)
-        )
 
-        label_x.append((event.min_age + event.max_age) / 2)
-        label_y.append(event.display_y + 0.6)
-        label_texts.append(event.name)
+            # Wave labels
+            text=group_events["name"],
+            textposition="inside",
+            insidetextanchor="middle",
+            textangle=0,
+            textfont=dict(
+                size=12,
+                color="black"
+            ),
 
-        label_customdata.append(
-            [
-                event.name,
-                event.min_age,
-                event.max_age
-            ]
-        )
-
-    fig.add_trace(
-        go.Scatter(
-            x=label_x,
-            y=label_y,
-            text=label_texts,
-            customdata=label_customdata,
-            textfont=dict(size=9),
-            mode="text",
-            textposition="middle center",
+            # Hover styling
+            hoverlabel=dict(
+                font=dict(
+                    size=9
+                ),
+                
+            ),
+            
+            hovertext=group_events["reporter"],
+            hovertemplate="<b>%{text}</b><br>"
+            "Reporter: %{hovertext}"
+            "<extra></extra>",
             showlegend=False,
-            hoverinfo="skip",
-            name="timeline_labels",
-            visible=True
-        )
-    )
-
-
+        ))
 
     fig.add_annotation(
         xref="paper", yref="paper",
@@ -206,6 +252,8 @@ def make_timeline_agechild(events=events):
 
     fig.update_layout(
         title="Generation R Timeline",
+        barmode="overlay",
+
         xaxis=dict(# title=dict(text="Age of child (years)", 
                    #           font=dict(size=16, family="Arial", color="black", weight="bold"),
                    #           standoff=60),  # distance in pixels to push title away from the axis ticks
@@ -215,7 +263,8 @@ def make_timeline_agechild(events=events):
         ticktext=[group for group in group_order]),
         plot_bgcolor='white',
         height=600,
-        margin=dict(l=20, r=10, t=50, b=50)
+        margin=dict(l=20, r=10, t=50, b=50),
+        hovermode="closest"
     )
 
     return fig
