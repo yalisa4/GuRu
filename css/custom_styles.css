@@ -552,3 +552,103 @@ shiny-data-frame .shiny-data-grid > table > thead {
     margin-top: 4px;
     margin-bottom: 20px;
 }
+/*Omics page*/
+.omics-page {
+    background-color: #f5f7fa;
+    padding: 30px;
+    min-height: 550px;
+    border-radius: 12px;
+}
+.omics-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 13px;
+    margin-bottom: 40px;
+    color: #647b9b;
+}
+.omics-eyebrow {
+    color: #203d89;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+.omics-title {
+    color: #142440;
+    font-size: 40px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+.omics-description {
+    color: #647b9b;
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 850px;
+    margin-bottom: 40px;
+}
+.omics-card-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(280px, 370px)
+    );
+    gap: 20px;
+}
+.omics-card {
+    background: #ffffff;
+    border: 1px solid #d7e0ef;
+    border-radius: 18px;
+    padding: 26px;
+    min-height: 350px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(20, 36, 64, 0.04);
+    transition: box-shadow 0.2s, transform 0.2s;
+}
+.omics-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(20, 36, 64, 0.08);
+}
+.omics-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+.omics-card-icon {
+    background: #eaf0fc;
+    color: #203d89;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.omics-card-title {
+    color: #142440;
+    font-size: 23px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+.omics-card-description {
+    color: #647b9b;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+.omics-card-button {
+    background: #203d89 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 14px !important;
+    font-size: 13px;
+    font-weight: 600;
+    width: 100%;
+    margin-top: auto;
+}
+.omics-card-button:hover {
+    background: #172e6d !important;
+}
