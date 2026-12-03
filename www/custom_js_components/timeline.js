@@ -8,12 +8,17 @@ function initializeTimeline() {
     const reporter = document.getElementById("blob-reporter");
     const dataGroupElement = document.getElementById("blob-data-group");
 
+    let selectedBlob = null;
+
+    // Wait until all elements are available
     if (!plot || typeof plot.on !== "function" ||
-        !panel || !title || !closeButton) {
+        !panel || !title || !closeButton ||
+        !reporter || !dataGroupElement) {
         setTimeout(initializeTimeline, 200);
         return;
     }
 
+    // Resize timeline
     function resizeTimeline() {
         requestAnimationFrame(() => {
             if (window.Plotly) {
@@ -24,45 +29,84 @@ function initializeTimeline() {
         });
     }
 
-    // Open panel
+    // Remove previous selection
+    function clearSelection() {
+        if (selectedBlob === null) return;
+
+        if (window.Plotly) {
+            window.Plotly.restyle(plot, {
+                "marker.line.width": 0
+            }, [selectedBlob.curveNumber]);
+        }
+
+        selectedBlob = null;
+    }
+
+    // Highlight selected blob
+    function highlightBlob(point) {
+        clearSelection();
+
+        if (!window.Plotly) return;
+
+        const lineWidths = new Array(point.data.x.length).fill(0);
+
+        lineWidths[point.pointNumber] = 2;
+
+        window.Plotly.restyle(plot, {
+            "marker.line.width": [lineWidths],
+            "marker.line.color": "#1e3a8a"
+        }, [point.curveNumber]);
+
+        selectedBlob = point;
+    }
+
+    // Open panel when clicking a blob
     plot.on("plotly_click", function(data) {
-    const point = data.points[0];
+        const point = data.points[0];
 
-    if (!point || !point.customdata) return;
+        if (!point || !point.customdata) return;
 
-    const [
-        reporterName,
-        reporterColor,
-        dataGroup,
-        dataType,
-        minAge,
-        maxAge
-    ] = point.customdata;
+        // Highlight selected blob
+        highlightBlob(point);
 
-    title.textContent = point.text;
+        // Retrieve wave information
+        const [
+            reporterName,
+            reporterColor,
+            dataGroup,
+            dataType,
+            minAge,
+            maxAge
+        ] = point.customdata;
 
-    reporter.textContent = reporterName;
-    reporter.style.backgroundColor = reporterColor;
+        // Update panel content
+        title.textContent = point.text;
 
-    dataGroupElement.textContent = dataGroup;
+        reporter.textContent = reporterName;
+        reporter.style.backgroundColor = reporterColor;
 
-    console.log({
-        reporterName,
-        reporterColor,
-        dataGroup,
-        dataType,
-        minAge,
-        maxAge
-    });
+        dataGroupElement.textContent = dataGroup;
 
-    panel.classList.add("active");
+        console.log({
+            reporterName,
+            reporterColor,
+            dataGroup,
+            dataType,
+            minAge,
+            maxAge
+        });
 
-    resizeTimeline();
+        // Show panel
+        panel.classList.add("active");
+
+        resizeTimeline();
     });
 
     // Close panel
     closeButton.addEventListener("click", function() {
         panel.classList.remove("active");
+
+        clearSelection();
 
         resizeTimeline();
     });
