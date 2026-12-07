@@ -43,20 +43,18 @@ def timeline_header():
 
 def information_about_wave():
     return ui.div(
-        ui.span("Information about",
-        class_="timeline-information-about-span"),
+        ui.span(
+            "Information about",
+            class_="timeline-information-about-span"
+        ),
         *[
             ui.div(
-                ui.span("●", style=f"""
-                color:{color};
-                font-size:20px;
-                """),
-                ui.span(key),
-                style="""
-                display:flex; 
-                align-items:center; 
-                gap:4px;
-                """
+                ui.span(
+                    class_="reporter-dot",
+                    style=f"background-color: {color};"
+                ),
+                ui.span(key.title()),
+                class_="reporter-legend-item"
             )
             for key, color in reporter_colors.items()
         ],

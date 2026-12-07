@@ -484,14 +484,46 @@ shiny-data-frame .shiny-data-grid > table > thead {
     font-weight:600;
     margin-top: 18px;
 }
-.timeline-information-about-span {
-    font-size:12px;
-    margin:0;
-}
+/* Timeline reporter legend */
+
 .timeline-information-about-div {
-    display:flex; 
-    align-items:center; 
-    gap:12px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 16px;
+}
+
+.timeline-information-about-span {
+    color: #627895;
+    font-size: 12px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.reporter-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    background-color: #f7f9fc;
+    border: 1px solid var(--background-lightblue);
+    border-radius: 20px;
+
+    padding: 5px 12px;
+
+    color: #344b6b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.reporter-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 50%;
 }
 /* Timeline range slider */
 
