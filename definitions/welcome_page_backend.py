@@ -1,3 +1,4 @@
+
 import pandas as pd
 
 import plotly.graph_objects as go
@@ -5,13 +6,13 @@ import plotly.graph_objects as go
 events = pd.read_csv('assets/GenR_timeline.csv', index_col=None)
 
 reporter_colors = {
-        'mother': "rgba(33,150,243,0.2)",
-        'partner': "rgba(76,175,80,0.2)",
-        'child': 'rgba(255,193,7,0.2)',
-        'mother-child': 'rgba(255,193,7,0.2)',
-        'mother-partner': 'rgba(33,150,243,0.2)', 
-        'teacher': 'rgba(0,128,128,0.2)'
-    }
+    'mother': "#CEDDF3",
+    'partner': "#DCE8C8",
+    'child': "#F8E8BF",
+    'mother-child': "#F2D2DA",
+    'mother-partner': "#D5D5DC",
+    'teacher': "#C8E5E1"
+}
 
 period_labels = [
         {"name": "Pregnancy", "start": -0.8, "end": 0},
@@ -43,8 +44,16 @@ datatype_to_group = {
     "Inteview": "Questionnaires & interviews",
 }
 
-def add_background_rectangles(fig, textlabel,  x_start, x_end, y_bottom, y_top, color='rgba(200,200,200,0.2)'):
-    # Add a background with periods 
+def add_background_rectangles(
+    fig,
+    textlabel,
+    x_start,
+    x_end,
+    y_bottom,
+    y_top,
+    color="#f3f6fa"
+):
+    # Add a background with periods
     fig.add_trace(go.Scatter(
         x=[x_start, x_end, x_end, x_start, x_start],
         y=[y_bottom, y_bottom, y_top, y_top, y_bottom],
@@ -53,8 +62,10 @@ def add_background_rectangles(fig, textlabel,  x_start, x_end, y_bottom, y_top, 
         line=dict(color='rgba(0,0,0,0)'),
         mode='none',
         showlegend=False,
-        hoverinfo='skip'
+        hoverinfo='skip',
+        zorder=-1
     ))
+
     fig.add_trace(go.Scatter(
         x=[(x_start + x_end)/2],
         y=[y_bottom + 0.25],
@@ -62,7 +73,12 @@ def add_background_rectangles(fig, textlabel,  x_start, x_end, y_bottom, y_top, 
         mode='text',
         showlegend=False,
         hoverinfo='skip',
-        textfont=dict(family="Arial, sans-serif", size=12, color='rgba(0,0,0,0.5)') #, weight='bold')
+        zorder=1,
+        textfont=dict(
+            family="Arial, sans-serif",
+            size=12,
+            color='#526b88'
+        ) #, weight='bold')
     ))
 
 # def rounded_rectangle(x0, y0, x1, y1, h):
@@ -76,9 +92,10 @@ def add_background_rectangles(fig, textlabel,  x_start, x_end, y_bottom, y_top, 
 
 #         return rounded_bottom_left + rounded_top_left+ rounded_top_right + rounded_bottom_right
 
+
 def assign_y_positions(events):
     row_height = 2
-    group_spacing = 1.5
+    group_spacing = 1.2
 
     events = events.copy()
     events["data_group"] = events["data_type"].map(datatype_to_group)
@@ -90,6 +107,7 @@ def assign_y_positions(events):
         "Physical & clinical measurements",
         "Questionnaires & interviews",
     ]
+
 
     event_positions = {}
     category_positions = {}
@@ -135,15 +153,25 @@ def assign_y_positions(events):
 
     return events, y_min, y_max, category_positions, group_order
 
+
 def make_timeline_agechild(events=events):
     events, y_min, y_max, category_positions, group_order = assign_y_positions(events)
     
     fig = go.Figure()
+
     fig.update_yaxes(
         range=[y_min, y_max]
     )
+
     for period in period_labels:
-        add_background_rectangles(fig, textlabel = period['name'], x_start=period['start'], x_end=period['end'], y_bottom=y_min + 0.5, y_top=y_max + 0.5)
+        add_background_rectangles(
+            fig,
+            textlabel=period['name'],
+            x_start=period['start'],
+            x_end=period['end'],
+            y_bottom=y_min + 0.5,
+            y_top=y_max + 0.5
+        )
 
     # label_x = []
     # label_y = []
@@ -194,30 +222,36 @@ def make_timeline_agechild(events=events):
     #     )
     # )
 
+
     #create one Bar Trace per data group
     for group in group_order:
         group_events = events[events["data_group"] == group]
+
         if group_events.empty:
             continue
         
         fig.add_trace(go.Bar(
             name=group,
+
             x=group_events["max_age"] - group_events["min_age"],
             base=group_events["min_age"],
             y=group_events["display_y"] + 0.6,
 
             orientation="h",
-            width=1.8,
+            width=1.85,
+            zorder=2,
 
+            # Assign individual colors based on reporter
             # Assign individual colors based on reporter
             marker=dict(
                 color=group_events["reporter"].map(reporter_colors),
-                cornerradius=10,
+                cornerradius=6,
                 line=dict(width=0)
             ),
 
             # Wave labels
             text=group_events["name"],
+
             # Additional wave information
             customdata=list(zip(
                 group_events["reporter"],
@@ -227,57 +261,137 @@ def make_timeline_agechild(events=events):
                 group_events["min_age"],
                 group_events["max_age"]
             )),
+
             textposition="inside",
             insidetextanchor="middle",
             textangle=0,
+
             textfont=dict(
-                size=12,
-                color="black"
+                size=13,
+                color="#142544",
+                family="Arial, sans-serif"
             ),
 
             # Hover styling
             hoverlabel=dict(
+                bgcolor="#ffffff",
+                bordercolor="#d6e0ed",
                 font=dict(
-                    size=9
+                    size=13,
+                    color="#142544"
                 ),
                 
             ),
             
             hovertext=group_events["reporter"],
+
             hovertemplate="<b>%{text}</b><br>"
             "Reporter: %{hovertext}"
             "<extra></extra>",
+
             showlegend=False,
         ))
+
 
     fig.add_annotation(
         xref="paper", yref="paper",
         x=0.5, y=-0.10,  # position in normalized coordinates below the plot
         showarrow=False,
         text="<b>Age of child (years)</b>",
-        font=dict(size=16, color="black", family='Arial'),
+        font=dict(
+            size=14,
+            color="#142544",
+            family='Arial'
+        ),
         xanchor="center",
     )
 
+
+    # Dynamic timeline height based on the number of rows
+    # timeline_height = max(
+    #     650,
+    #     int((y_max - y_min) * 15 + 150)
+    # )
+
+    # Fixed height for a more compact timeline
+    timeline_height = 620
+
+
     fig.update_layout(
-        title="Generation R Timeline",
+        # title="Generation R Timeline",
+
         barmode="overlay",
 
-        xaxis=dict(# title=dict(text="Age of child (years)", 
-                   #           font=dict(size=16, family="Arial", color="black", weight="bold"),
-                   #           standoff=60),  # distance in pixels to push title away from the axis ticks
-                   range=[-1, 23], rangeslider=dict(visible=True)),
-        yaxis=dict(range=[y_min - 1, y_max + 1], 
-        tickvals=list(category_positions.values()),
-        ticktext=[group for group in group_order]),
-        plot_bgcolor='white',
-        height=600,
-        margin=dict(l=20, r=10, t=50, b=50),
+        paper_bgcolor="#ffffff",
+        plot_bgcolor="#ffffff",
+
+        font=dict(
+            family="Arial, sans-serif",
+            color="#142544",
+            size=13
+        ),
+
+        # Prevent unreadably small labels
+        # uniformtext=dict(
+        #     minsize=11,
+        #     mode="hide"
+        # ),
+
+        xaxis=dict(
+            # title=dict(text="Age of child (years)", 
+            #           font=dict(size=16, family="Arial", color="black", weight="bold"),
+            #           standoff=60),  # distance in pixels to push title away from the axis ticks
+
+            range=[-1, 23],
+
+           rangeslider=dict(
+                visible=True,
+                bgcolor="#eef3f8",
+                bordercolor="#d9e2ec",
+                borderwidth=1,
+                thickness=0.08
+            ),
+
+            tickfont=dict(
+                size=12,
+                color="#627895"
+            ),
+
+            showgrid=False,
+            zeroline=False
+        ),
+
+        yaxis=dict(
+            range=[y_min - 1, y_max + 1],
+
+            tickvals=list(category_positions.values()),
+            ticktext=[group for group in group_order],
+
+            tickfont=dict(
+                size=12,
+                color="#344b6b"
+            ),
+
+            automargin=True,
+            showgrid=False,
+            zeroline=False
+        ),
+
+        height=timeline_height,
+
+        margin=dict(
+            l=20,
+            r=20,
+            t=10,
+            b=55
+        ),
+
         hovermode="closest",
         autosize=True,
     )
 
     return fig
+
 
 
 def make_timeline():
@@ -286,6 +400,7 @@ def make_timeline():
         {"name": "GR1002", "start": "2024-03-15", "end": "2024-06-01", "category": "Questionnaire", "level": 1},
         {"name": "Visit0Y", "start": "2024-07-01", "end": "2024-07-10", "category": "Visit", "level": -1},
     ]
+
 
     fig = go.Figure()
 
@@ -302,6 +417,7 @@ def make_timeline():
             fillcolor="rgba(33,150,243,0.2)",
             line=dict(width=0)
         )
+
         fig.add_trace(go.Scatter(
             x=[e["start"]],
             y=[e["level"]+0.25],
@@ -310,6 +426,7 @@ def make_timeline():
             textposition="middle right",
             marker=dict(size=20, color="rgb(33,150,243)")
         ))
+
 
     fig.update_layout(
         title="Generation R Timeline",

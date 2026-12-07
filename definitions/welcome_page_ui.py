@@ -7,7 +7,26 @@ from definitions.terms_and_styles import placeholder_panel
 from .welcome_page_backend import reporter_colors
 page_id = 'welcome'
 
+def welcome_page_header():
 
+    return ui.div(
+        ui.div(
+            ui.span(
+                "Generation R Cohort",
+                class_="hero-eyebrow"
+            )
+        ),
+        ui.h1(
+            "Welcome to GuRu",
+            class_="hero-title"
+        ),
+        ui.p(
+            "Explore the Generation R Study, inspect collection waves, "
+            "and compare participant sample overlap.",
+            class_="hero-subtitle"
+        ),
+        class_="welcome-hero"
+    )
 def timeline_header():
     return(ui.div(
         ui.div("1",
@@ -47,11 +66,12 @@ def information_about_wave():
 def welcome_page(tab_name):
     return ui.nav_panel(
         ' Welcome!',
-        placeholder_panel(
-            'This *Timeline* plot is a placeholder, the age spans and assessment ids need to be cleaned and updated with additional info.'
-            '&ensp;A **sample size overlap tool** based on the same data is also currently under development'
-        ),
+        # placeholder_panel(
+        #     'This *Timeline* plot is a placeholder, the age spans and assessment ids need to be cleaned and updated with additional info.'
+        #     '&ensp;A **sample size overlap tool** based on the same data is also currently under development'
+        # ),
         ui.page_fluid(
+            welcome_page_header(),
             timeline_header(),
             information_about_wave(),
 

@@ -415,16 +415,55 @@ shiny-data-frame .shiny-data-grid > table > thead {
     fill: currentColor;
     height: 0.9em;
 }
+/* Welcome Hero */
+.welcome-hero {
+    background: linear-gradient(
+        135deg,
+        #f5f7fa 0%,
+        #f0f4f8 50%,
+        var(--background-lightblue) 100%
+    );
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+}
+
+.hero-eyebrow {
+    color: var(--genr-blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.hero-title {
+    color: #142544;
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
+    margin: 12px 0 14px;
+}
+
+.hero-subtitle {
+    color: #627895;
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 1.7;
+    max-width: 800px;
+    margin: 0;
+}
 
 /* Timeline on Welcome page */
 .timeline-header-title {
     font-size:22px;
     color: var(--genr-blue);
     margin:0;
+    margin-top: 16px;
 }
 .timeline-header-undertitle {
     display:flex;
-    gap:16px;
+    gap:18px;
     align-items:flex-start;
 }
 .timeline-hr {
@@ -443,6 +482,7 @@ shiny-data-frame .shiny-data-grid > table > thead {
     justify-content:center;
     font-size:14px;
     font-weight:600;
+    margin-top: 18px;
 }
 .timeline-information-about-span {
     font-size:12px;
@@ -453,10 +493,43 @@ shiny-data-frame .shiny-data-grid > table > thead {
     align-items:center; 
     gap:12px;
 }
-#timeline .rangeslider-rangeplot .barlayer {
+/* Timeline range slider */
+
+/* Hide collection waves inside the range slider */
+#timeline .rangeslider-container [class*="barlayer"] {
     display: none !important;
 }
 
+/* Background inside the range slider */
+#timeline .rangeslider-container .plot {
+    background: #eef3f8 !important;
+}
+
+/* Period background blocks inside the range slider */
+#timeline .rangeslider-container .js-fill {
+    fill: #f3f6fa !important;
+    fill-opacity: 1 !important;
+}
+
+/* Period labels inside the range slider */
+#timeline .rangeslider-container .textpoint text {
+    fill: #526b88 !important;
+}
+
+/* Unselected outer areas of the range slider */
+#timeline .rangeslider-mask-min,
+#timeline .rangeslider-mask-max {
+    fill: rgba(20, 36, 64, 0.08) !important;
+    fill-opacity: 1 !important;
+}
+
+/* Slider handles */
+#timeline .rangeslider-handle-min,
+#timeline .rangeslider-handle-max {
+    fill: #ffffff !important;
+    stroke: #9fb4c9 !important;
+    stroke-width: 1px !important;
+}
 /*Timeline side panel*/
 #timeline-layout {
     display: flex;
@@ -468,6 +541,7 @@ shiny-data-frame .shiny-data-grid > table > thead {
     flex: 1 1 0;
     min-width: 0;
     overflow: hidden;
+    margin-top: 12px;
 }
 
 #timeline {
