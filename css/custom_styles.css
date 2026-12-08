@@ -427,7 +427,6 @@ shiny-data-frame .shiny-data-grid > table > thead {
     padding: 32px 36px;
     margin-bottom: 28px;
 }
-
 .hero-eyebrow {
     color: var(--genr-blue);
     font-size: 11px;
@@ -435,7 +434,6 @@ shiny-data-frame .shiny-data-grid > table > thead {
     letter-spacing: 2px;
     text-transform: uppercase;
 }
-
 .hero-title {
     color: #142544;
     font-size: 38px;
@@ -444,7 +442,6 @@ shiny-data-frame .shiny-data-grid > table > thead {
     line-height: 1.2;
     margin: 12px 0 14px;
 }
-
 .hero-subtitle {
     color: #627895;
     font-size: 15px;
@@ -455,37 +452,64 @@ shiny-data-frame .shiny-data-grid > table > thead {
 }
 
 /* Timeline on Welcome page */
-.timeline-header-title {
-    font-size:22px;
+.timeline-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--background-lightblue);
+}
+.timeline-header-icon {
+    width: 54px;
+    height: 54px;
+    flex-shrink: 0;
+    background-color: #eaf0fc;
     color: var(--genr-blue);
-    margin:0;
-    margin-top: 16px;
+    border-radius: 14px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
 }
-.timeline-header-undertitle {
-    display:flex;
-    gap:18px;
-    align-items:flex-start;
+.timeline-header-icon svg {
+    display: block;
+    width: 24px !important;
+    height: 24px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex-shrink: 0;
+    fill: currentColor;
 }
-.timeline-hr {
-    border:none;
-    border-top:1px solid;
-    margin-top:4px;
-    margin-bottom:6px;
+.timeline-header-content {
+    min-width: 0;
 }
-.timeline-header-div {
-    width:32px;
-    height:32px;
-    border-radius:50%;
-    background-color:#F3F0FF;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:14px;
-    font-weight:600;
-    margin-top: 18px;
+.timeline-eyebrow {
+    display: block;
+    color: var(--genr-blue);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+.timeline-header-title {
+    color: #142544;
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0 0 4px;
+}
+.timeline-header-subtitle {
+    color: #627895;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 0;
 }
 /* Timeline reporter legend */
-
 .timeline-information-about-div {
     display: flex;
     align-items: center;

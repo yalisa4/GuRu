@@ -283,7 +283,7 @@ def make_timeline_agechild(events=events):
                 
             ),
             
-            hovertext=group_events["reporter"],
+            hovertext=group_events["reporter"].str.title(),
 
             hovertemplate="<b>%{text}</b><br>"
             "Reporter: %{hovertext}"

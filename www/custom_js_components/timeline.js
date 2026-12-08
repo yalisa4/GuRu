@@ -82,7 +82,7 @@ function initializeTimeline() {
         // Update panel content
         title.textContent = point.text;
 
-        reporter.textContent = reporterName;
+        reporter.textContent = reporterName.replace(/\b\w/g, char => char.toUpperCase());
         reporter.style.backgroundColor = reporterColor;
 
         dataGroupElement.textContent = dataGroup;

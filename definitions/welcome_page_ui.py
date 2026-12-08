@@ -27,19 +27,26 @@ def welcome_page_header():
         ),
         class_="welcome-hero"
     )
+
 def timeline_header():
-    return(ui.div(
-        ui.div("1",
-        class_="timeline-header-div"),
-         ui.div(
-            ui.h2("Explore the timeline",
-            class_="timeline-header-title"),
-            ui.p("Select a wave to inspect its metadata and associated files")
+    return ui.div(
+        ui.div(
+            icon_svg("calendar-days"),
+            class_="timeline-header-icon"
+        ),
+        ui.div(
+            ui.h2(
+                "Explore the timeline",
+                class_="timeline-header-title"
             ),
-            class_="timeline-header-undertitle"),
-            ui.hr(
-            class_="timeline-hr"),
-            )
+            ui.p(
+                "Select a wave to inspect its metadata and associated files.",
+                class_="timeline-header-subtitle"
+            ),
+            class_="timeline-header-content"
+        ),
+        class_="timeline-header"
+    )
 
 def information_about_wave():
     return ui.div(
