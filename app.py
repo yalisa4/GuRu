@@ -6,6 +6,7 @@ from definitions.welcome_page_ui import welcome_page
 from definitions.overview_page_ui import overview_page
 from definitions.variable_page_ui import variable_page
 from definitions.datadive_page_ui import datadive_page, datadive_reactivity
+from definitions.datadive_page_proteomics_backend import proteomics_server
 
 from definitions.welcome_page_server import welcome_reactivity
 from definitions.overview_page_server import overview_reactivity
@@ -29,6 +30,7 @@ app_ui = ui.page_fluid(
     ui.tags.script(src="custom_js_components/custom_slider.js"),
     ui.tags.script(src="custom_js_components/custom_slider_binding.js"),
     ui.tags.link(rel="stylesheet", href="custom_js_components/nouislider.min.css"),
+    ui.tags.script(src="custom_js_components/datadive_proteomics.js"),
 
     ui.page_navbar(
         # ui.nav_spacer(),
@@ -72,6 +74,7 @@ def server(input, output, session):
     variable_reactivity('variable')
 
     datadive_reactivity(input, output)
+    proteomics_server(input, output, session)
 
     datawiki_reactivity(input, output)
 

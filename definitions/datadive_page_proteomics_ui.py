@@ -53,10 +53,10 @@ def proteomics_page():
         ui.div(
             ui.h3("Proteomics data"),
 
-            ui.p(
-                "Proteomics data and interactive visualisations "
-                "will be available here."
-            ),
+            ui.output_ui("proteomics_table"),
+
+            class_="proteomics-table-container",
+
             style="""
                 background: white;
                 border: 1px solid #d7e0ef;
