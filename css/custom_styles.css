@@ -782,8 +782,33 @@ shiny-data-frame .shiny-data-grid > table > thead {
 .omics-card-button:hover {
     background: #172e6d !important;
 }
+/* PROTEOMICS - MAIN CONTENT LAYOUT */
 
-/*proteomics table*/
+.proteomics-content-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 18px;
+    width: 100%;
+}
+.proteomics-content-grid.has-selection {
+    grid-template-columns:
+        minmax(0, 1.85fr)
+        minmax(340px, 1fr);
+}
+.proteomics-table-container {
+    background: white;
+    border: 1px solid #d7e0ef;
+    border-radius: 18px;
+    padding: 25px;
+    min-width: 0;
+}
+.proteomics-table-container h3 {
+    color: #203d89;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
 .proteomics-table-wrapper {
     width: 100%;
     max-height: 600px;
@@ -799,7 +824,6 @@ shiny-data-frame .shiny-data-grid > table > thead {
     border-spacing: 0;
     text-align: left;
 }
-/* Table header */
 .proteomics-table thead {
     position: sticky;
     top: 0;
@@ -814,7 +838,22 @@ shiny-data-frame .shiny-data-grid > table > thead {
     border-bottom: 1px solid #d7e0ef;
     white-space: nowrap;
 }
-/* Table rows */
+
+/* Column widths */
+.proteomics-table th:first-child {
+    width: 26%;
+}
+.proteomics-table th:nth-child(2),
+.proteomics-table th:nth-child(3) {
+    width: 14%;
+}
+.proteomics-table th:nth-child(4),
+.proteomics-table th:nth-child(5) {
+    width: 19%;
+}
+.proteomics-table th:nth-child(6) {
+    width: 8%;
+}
 .proteomics-table td {
     padding: 20px;
     font-size: 13px;
@@ -827,30 +866,16 @@ shiny-data-frame .shiny-data-grid > table > thead {
     transition: background-color 0.15s ease;
 }
 .proteomics-table tbody tr:hover {
-    background: #f7f9fc;
+    background: #f0f4fa;
 }
 .proteomics-table tbody tr:last-child td {
     border-bottom: none;
 }
-/* Protein name */
 .proteomics-table td:first-child {
     color: #203d59;
     font-weight: 600;
     font-size: 14px;
 }
-/* Column widths */
-.proteomics-table th:first-child {
-    width: 30%;
-}
-.proteomics-table th:nth-child(2),
-.proteomics-table th:nth-child(3) {
-    width: 15%;
-}
-.proteomics-table th:nth-child(4),
-.proteomics-table th:nth-child(5) {
-    width: 20%;
-}
-/* Above LOD percentage */
 .proteomics-lod-badge {
     display: inline-block;
     background: #e9f2f4;
@@ -861,7 +886,6 @@ shiny-data-frame .shiny-data-grid > table > thead {
     font-weight: 600;
     font-variant-numeric: tabular-nums;
 }
-/* Sortable column headers */
 .proteomics-sort-button {
     display: inline-flex;
     align-items: center;
@@ -874,7 +898,7 @@ shiny-data-frame .shiny-data-grid > table > thead {
     cursor: pointer;
 }
 .proteomics-sort-button:hover {
-    color: var(--genr-blue, #2c3c94);
+    color: var(--genr-blue);
 }
 .proteomics-sort-button::after {
     content: "↕";
@@ -884,10 +908,239 @@ shiny-data-frame .shiny-data-grid > table > thead {
 .proteomics-table th[aria-sort="ascending"]
 .proteomics-sort-button::after {
     content: "↑";
-    color: #2c3c94;
+    color: var(--genr-blue);
 }
 .proteomics-table th[aria-sort="descending"]
 .proteomics-sort-button::after {
     content: "↓";
-    color: #2c3c94;
+    color: var(--genr-blue);
+}
+.proteomics-selectable-row {
+    cursor: pointer;
+}
+.proteomics-table tbody tr.is-selected {
+    background-color: #e8eff9;
+}
+.proteomics-selectable-row.is-selected td:first-child {
+    box-shadow: inset 3px 0 0 var(--genr-blue);
+}
+.proteomics-selectable-row:focus-visible {
+    outline: 2px solid var(--genr-lightblue);
+    outline-offset: -2px;
+}
+.proteomics-table th.proteomics-view-header {
+    text-align: center;
+}
+.proteomics-table td.proteomics-view-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+.proteomics-view-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    background: #f0f4f9;
+    color: #496ca7;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.proteomics-view-button:hover {
+    background: var(--background-lightblue);
+    color: #203d89;
+    border-color: #d7e0ef;
+    transform: translateX(2px);
+}
+.proteomics-selectable-row.is-selected
+.proteomics-view-button {
+    background: white;
+    color: #203d89;
+    border-color: #d7e0ef;
+}
+.proteomics-distribution-panel {
+    display: none;
+    position: sticky;
+    top: 20px;
+    background: white;
+    border: 1px solid #d7e0ef;
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+    box-shadow: 0 8px 24px rgba(32, 61, 137, 0.04);
+}
+.proteomics-content-grid.has-selection
+.proteomics-distribution-panel {
+    display: block;
+    animation: proteomicsFadeIn 0.2s ease;
+}
+/* Panel opening animation */
+@keyframes proteomicsFadeIn {
+    from {
+        opacity: 0;
+        transform: translateX(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.proteomics-distribution-panel .omics-eyebrow {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+    padding-right: 30px;
+}
+
+.proteomics-distribution-panel h3 {
+    color: #203d89;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 18px;
+}
+/* PROTEOMICS - CLOSE PANEL BUTTON */
+.proteomics-close-button {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 8px;
+    background: #f1f4f8;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.proteomics-close-button:hover {
+    background: var(--background-lightblue);
+    color: #203d89;
+}
+/* PROTEOMICS - SELECTED PROTEIN INFORMATION */
+.proteomics-selected-protein {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: #f2f5f9;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 18px;
+}
+.proteomics-selected-protein strong {
+    color: #203d89;
+    font-size: 15px;
+    font-weight: 600;
+}
+.proteomics-detail-meta {
+    color: #8190a5;
+    font-size: 11px;
+}
+/*PROTEOMICS - MEASUREMENT WAVE SELECTOR*/
+.proteomics-wave-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+.proteomics-wave-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+}
+.proteomics-wave-selector .shiny-input-container {
+    width: auto !important;
+    margin: 0;
+}
+.proteomics-wave-selector .shiny-options-group {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 4px;
+    background: #eaf0f6;
+    border-radius: 12px;
+}
+.proteomics-wave-selector .radio-inline {
+    position: relative;
+    padding: 0;
+    margin: 0;
+}
+.proteomics-wave-selector .radio-inline input {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    margin: 0;
+    cursor: pointer;
+}
+.proteomics-wave-selector .radio-inline span {
+    display: block;
+    padding: 8px 13px;
+    border-radius: 8px;
+    font-size: 12px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+.proteomics-wave-selector
+.radio-inline input:checked + span {
+    background: white;
+    color: #203d89;
+    font-weight: 600;
+    box-shadow: 0 2px 6px rgba(32, 61, 137, 0.08);
+}
+.proteomics-wave-selector
+.radio-inline input:focus-visible + span {
+    outline: 2px solid var(--genr-lightblue);
+}
+/* PROTEOMICS - DISTRIBUTION CHART */
+.proteomics-chart-container {
+    width: 100%;
+    min-width: 0;
+    margin-top: 10px;
+}
+.proteomics-distribution-note {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 10px;
+}
+#proteomics_distribution .barlayer .point path {
+    cursor: pointer !important;
+}
+/*PROTEOMICS - RESPONSIVE LAYOUT*/
+@media (max-width: 1200px) {
+    .proteomics-content-grid.has-selection {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(320px, 1fr);
+    }
+    .proteomics-table-container {
+        padding: 16px;
+    }
+    .proteomics-distribution-panel {
+        padding: 18px;
+    }
+    .proteomics-table th,
+    .proteomics-table td {
+        padding: 14px 12px;
+    }
+}
+@media (max-width: 950px) {
+    .proteomics-content-grid.has-selection {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .proteomics-distribution-panel {
+        position: relative;
+        top: 0;
+    }
 }

@@ -1,6 +1,6 @@
-
 from shiny import ui
 from faicons import icon_svg
+from shinywidgets import output_widget
 
 
 def proteomics_page():
@@ -49,20 +49,71 @@ def proteomics_page():
             class_="omics-description"
         ),
 
-        # Proteomics content
         ui.div(
-            ui.h3("Proteomics data"),
+            # Left panel - Proteomics table
+            ui.div(
 
-            ui.output_ui("proteomics_table"),
+                ui.h3("Proteomics data"),
 
-            class_="proteomics-table-container",
+                ui.output_ui("proteomics_table"),
 
-            style="""
-                background: white;
-                border: 1px solid #d7e0ef;
-                border-radius: 18px;
-                padding: 25px;
-            """
+                class_="proteomics-table-container"
+            ),
+
+            # Right panel - Protein distribution
+            ui.div(
+                # Close button
+                ui.tags.button(
+                    icon_svg("xmark"),
+                    type="button",
+                    class_="proteomics-close-button",
+                    id="proteomics_close_panel",
+                    title="Close distribution panel",
+                    aria_label="Close distribution panel"
+                ),
+                ui.output_ui("proteomics_details"),
+                ui.div(
+                    ui.span(
+                        "Measurement wave",
+                        class_="proteomics-wave-label"
+                    ),
+                    ui.input_radio_buttons(
+                        "proteomics_distribution_age",
+                        None,
+                        choices={
+                            "age_9": "Age 9",
+                            "age_17": "Age 17",
+                            "Both": "Both"
+                        },
+                        selected="Both",
+                        inline=True
+                    ),
+
+                    class_="proteomics-wave-selector"
+                ),
+                # Protein distribution chart
+                ui.div(
+
+                    output_widget(
+                        "proteomics_distribution",
+                        width="100%",
+                        height="360px"
+                    ),
+
+                    class_="proteomics-chart-container"
+                ),
+
+                # Missing data notification
+                ui.div(
+                    ui.output_text(
+                        "proteomics_distribution_note"
+                    ),
+                    class_="proteomics-distribution-note"
+                ),
+                id="proteomics_distribution_panel",
+                class_="proteomics-distribution-panel"
+            ),
+            id="proteomics_content_grid",
+            class_="proteomics-content-grid"
         ),
-        class_="omics-page"
     )
