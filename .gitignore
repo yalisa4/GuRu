@@ -6,3 +6,5 @@ definitions/.DS_Store
 
 .vscode/
 .Rproj.user
+
+tests/.__pycache__/

@@ -27,6 +27,36 @@ def load_proteomics_histogram():
 
     return df
 
+def get_distribution_note(hist, selected_age):
+
+    if selected_age == "Both":
+        ages = ["age_9", "age_17"]
+    else:
+        ages = [selected_age]
+
+    missing_ages = []
+
+    for age in ages:
+        column = f"Count_{age}"
+
+        if column not in hist.columns:
+            missing_ages.append(
+                age.replace("_", " ").capitalize()
+            )
+
+        elif not hist[column].notna().any():
+            missing_ages.append(
+                age.replace("_", " ").capitalize()
+            )
+
+    if missing_ages:
+        return (
+            "No NPX data available for "
+            + " and ".join(missing_ages)
+            + "."
+        )
+
+    return ""
 
 def proteomics_server(input, output, session):
 
@@ -108,30 +138,7 @@ def proteomics_server(input, output, session):
         hist = selected_histogram()
         selected_age = input.proteomics_distribution_age()
 
-        if selected_age == "Both":
-            ages = ["age_9", "age_17"]
-        else:
-            ages = [selected_age]
-
-        missing_ages = []
-
-        for age in ages:
-            column = f"Count_{age}"
-
-            if column not in hist.columns:
-                missing_ages.append(age.replace("_", " ").capitalize())
-
-            elif not hist[column].notna().any():
-                missing_ages.append(age.replace("_", " ").capitalize())
-
-        if missing_ages:
-            return (
-                "No NPX data available for "
-                + " and ".join(missing_ages)
-                + "."
-            )
-
-        return ""
+        return get_distribution_note(hist, selected_age)
 
     # Render protein expression distribution
     @render_widget
